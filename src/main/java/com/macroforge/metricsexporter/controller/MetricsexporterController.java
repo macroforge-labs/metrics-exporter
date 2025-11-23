@@ -3,7 +3,7 @@ package com.macroforge.metricsexporter.controller;
 import org.springframework.web.bind.annotation.*;
 import com.macroforge.metricsexporter.client.AnalyticsengineClient;
 @RestController
-@RequestMapping("/metricsexporter")
+@RequestMapping("/v2")
 public class MetricsexporterController {
     private final AnalyticsengineClient analyticsengineClient;
     public MetricsexporterController(AnalyticsengineClient analyticsengineClient) {
@@ -12,6 +12,6 @@ public class MetricsexporterController {
 
     @GetMapping("/{id}")
     public String getMetricsexporter(@PathVariable String id) {
-        String analyticsengineData = analyticsengineClient.fetchAnalyticsengine(id);        return "metrics-exporter data for ID: " + id;
+        String analyticsengineData = analyticsengineClient.fetchAnalyticsengine(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
